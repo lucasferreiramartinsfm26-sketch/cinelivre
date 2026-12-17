@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="CineLivre — descubra filmes independentes, clássicos e obras com exibição autorizada.">
+  <title>CineLivre — Filmes para descobrir</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CineLivre início"><span class="brand-mark">▶</span><span>Cine<span class="brand-light">Livre</span></span></a>
+    <nav><a href="#catalogo">Catálogo</a><a href="#sobre">Sobre</a><button class="admin-open" id="adminOpen">Área administrativa</button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">CINEMA • CULTURA • DESCOBERTA</span>
+        <h1>Boas histórias<br><em>merecem ser vistas.</em></h1>
+        <p>Descubra cinema independente, clássicos e filmes com exibição autorizada. Um catálogo em construção, feito para quem ama assistir.</p>
+        <a class="primary-btn" href="#catalogo">Explorar catálogo <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="reel reel-one"></div><div class="reel reel-two"></div><div class="hero-play">▶</div><div class="hero-caption">SUA PRÓXIMA<br>HISTÓRIA COMEÇA AQUI</div></div>
+      <div class="hero-bottom"><span>UMA NOVA JANELA PARA O CINEMA</span><span>01 / CINE LIVRE</span></div>
+    </section>
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading"><div><span class="eyebrow">ESCOLHA O QUE ASSISTIR</span><h2>Catálogo <em>CineLivre</em></h2></div><span class="catalog-count" id="catalogCount">0 títulos</span></div>
+      <div class="toolbar"><label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por título ou descrição..." aria-label="Buscar filmes"></label><div class="filters" id="filters"><button class="filter active" data-genre="Todos">Todos</button><button class="filter" data-genre="Drama">Drama</button><button class="filter" data-genre="Documentário">Documentário</button><button class="filter" data-genre="Animação">Animação</button><button class="filter" data-genre="Clássico">Clássico</button></div></div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div>✦</div><h3>Nenhum título encontrado</h3><p>Tente outro termo ou escolha outra categoria.</p></div>
+    </section>
+    <section class="about" id="sobre"><div><span class="eyebrow">NOSSA PROPOSTA</span><h2>Cinema acessível.<br><em>Direitos respeitados.</em></h2></div><p>O CineLivre prioriza obras independentes, clássicos e produções cujas condições de exibição estejam verificadas. Um filme só será liberado para reprodução quando houver confirmação dos direitos e das permissões necessárias, inclusive para uso comercial quando aplicável.</p></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">▶</span><span>Cine<span class="brand-light">Livre</span></span></a><span>© <span id="year"></span> CineLivre • Feito para descobrir histórias.</span></footer>
+  <dialog id="detailsDialog" class="modal"><button class="close" data-close aria-label="Fechar">×</button><div id="detailsContent"></div></dialog>
+  <dialog id="adminDialog" class="modal admin-modal"><button class="close" data-close aria-label="Fechar">×</button><span class="eyebrow">GESTÃO DO CATÁLOGO</span><h2>Área administrativa</h2><p class="muted">Cadastre títulos e registre a situação dos direitos. Esta versão salva os dados neste navegador; ainda não possui login seguro nem banco de dados compartilhado.</p><form id="filmForm"><label>Título<input name="title" required maxlength="90" placeholder="Nome do filme"></label><label>Gênero<select name="genre"><option>Drama</option><option>Documentário</option><option>Animação</option><option>Clássico</option><option>Aventura</option><option>Comédia</option><option>Outro</option></select></label><label>Ano<input name="year" type="number" min="1888" max="2100" placeholder="Ex.: 2020"></label><label>Descrição<textarea name="description" required maxlength="350" placeholder="Breve sinopse"></textarea></label><label>Imagem de capa (URL)<input name="poster" type="url" placeholder="https://..."></label><label>Link oficial do filme ou player autorizado<input name="watchUrl" type="url" placeholder="https://..."></label><label class="checkline"><input name="rights" type="checkbox"> Direitos e permissão de exibição verificados, incluindo uso comercial se houver anúncios</label><button class="primary-btn submit-btn" type="submit">Salvar título</button></form><div class="admin-list"><h3>Títulos cadastrados</h3><div id="adminList"></div></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
